@@ -1,9 +1,15 @@
-# Write-back in Power BI: code and sample data
+# Write-back in Microsoft Fabric: code and sample data
 
-The files used in the video "How to do write-back in Power BI". The company, Kaapivara Café, and all the data are made up.
+The files used in my write-back videos. Both videos save to the same kind of table in a SQL database in Fabric, in two different ways. The company, Kaapivara Café, and all the data are made up.
+
+| Folder | What it is for |
+|---|---|
+| `data` | the sample data, shared by both videos |
+| `power-bi` | Video 1: write-back from a Power BI report, with a button |
+| `fabric-app` | Video 2: write-back with a Fabric App. The files will be added with that video. |
 
 ## Sample data (folder `data`)
-The video starts with a report and a semantic model that already have these four tables:
+Video 1 starts with a report and a semantic model that already have these four tables:
 
 | File | What it holds |
 |---|---|
@@ -14,7 +20,7 @@ The video starts with a report and a semantic model that already have these four
 
 You can also use your own report. Just change the table and column names in the code.
 
-## Code (folder `code`), in the order of the video
+## Video 1: Power BI (folder `power-bi`), in the order of the video
 
 | File | Where it goes | Change this |
 |---|---|---|
