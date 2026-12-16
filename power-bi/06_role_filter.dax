@@ -1,1 +1,1 @@
-cafe[CafeID] IN CALCULATETABLE ( VALUES ( cafe_manager[CafeID] ), cafe_manager[Email] = USERPRINCIPALNAME () )
+cafe_manager[Email] = USERPRINCIPALNAME ()
