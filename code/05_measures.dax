@@ -1,0 +1,3 @@
+Selected Cafe = SELECTEDVALUE ( cafe[CafeID] )
+
+Selected Day = FORMAT ( SELECTEDVALUE ( dim_date[Date] ), "yyyy-mm-dd" )

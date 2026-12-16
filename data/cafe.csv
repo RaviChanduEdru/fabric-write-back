@@ -1,0 +1,11 @@
+CafeID,CafeName,City,Region,Format,OpenedDate,ManagerName
+KV01,Indiranagar,Bengaluru,South,High street,2022-03-14,Ananya Rao
+KV02,Whitefield,Bengaluru,South,Tech park,2023-07-01,Karthik Menon
+KV03,T Nagar,Chennai,South,High street,2021-11-20,Divya Subramanian
+KV04,Besant Nagar,Chennai,South,High street,2022-08-05,Arjun Krishnan
+KV05,Jubilee Hills,Hyderabad,South,High street,2022-01-10,Sneha Reddy
+KV06,Hitec City,Hyderabad,South,Tech park,2023-02-18,Rahul Varma
+KV07,Koregaon Park,Pune,West,High street,2021-06-01,Meera Kulkarni
+KV08,Baner,Pune,West,High street,2023-09-09,Nikhil Joshi
+KV09,Phoenix Mall,Bengaluru,South,Mall,2024-04-12,Priya Nair
+KV10,Kalyani Nagar,Pune,West,Mall,2024-10-02,Vikram Shah
