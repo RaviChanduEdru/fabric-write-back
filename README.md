@@ -5,7 +5,7 @@ The files used in my write-back videos. Both videos save to the same kind of tab
 | Folder | What it is for |
 |---|---|
 | `data` | the sample data, shared by both videos |
-| `power-bi` | Video 1: write-back from a Power BI report, with a button |
+| `power-bi` | [Video 1](https://youtu.be/qXi3QY_Im9I): write-back from a Power BI report, with a button |
 | `fabric-app` | Video 2: write-back with a Fabric App. The files will be added with that video. |
 
 ## Sample data (folder `data`)
@@ -22,6 +22,10 @@ You can also use your own report. Just change the table and column names in the 
 
 ## Video 1: Power BI (folder `power-bi`), in the order of the video
 
+Watch the full setup: **[How to do write-back in Power BI: full setup](https://youtu.be/qXi3QY_Im9I)** (21 minutes)
+
+[![Watch the video: write back in Power BI](https://img.youtube.com/vi/qXi3QY_Im9I/hqdefault.jpg)](https://youtu.be/qXi3QY_Im9I)
+
 | File | Where it goes | Change this |
 |---|---|---|
 | `01_tables.sql` | New Query in your SQL database | |
@@ -33,3 +37,7 @@ You can also use your own report. Just change the table and column names in the 
 | `07_live_table.py` | one cell in a Fabric notebook, in the same workspace | the three names at the top |
 
 Run file 07 last. It needs the capacity setting XMLA Endpoint on Read Write, and a one-time sign-in under the model's data source credentials.
+
+To keep the code easy to read, files 02, 03, 04 and 06 use the person's sign-in name. A sign-in name can change, so for real work match people on their account ID instead.
+
+Microsoft's page on this: [Understand translytical task flows](https://learn.microsoft.com/power-bi/create-reports/translytical-task-flow-overview)
