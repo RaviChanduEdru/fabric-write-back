@@ -6,7 +6,7 @@ The files used in my write-back videos. Both videos save to the same kind of tab
 |---|---|
 | `data` | the sample data, shared by both videos |
 | `power-bi` | [Video 1](https://youtu.be/qXi3QY_Im9I): write-back from a Power BI report, with a button |
-| `fabric-app` | Video 2: write-back with a Fabric App, where a store manager saves a reason and a leader can ask back |
+| `fabric-app` | [Video 2](https://youtu.be/gC2kTFMFHDY): write-back with a Fabric App, where a store manager saves a reason and a leader can ask back |
 
 ## Sample data (folder `data`)
 Video 1 starts with a report and a semantic model that already have these four tables:
@@ -58,6 +58,10 @@ To keep the code easy to read, files 02, 03, 04 and 06 use the person's sign-in 
 Microsoft's page on this: [Understand translytical task flows](https://learn.microsoft.com/power-bi/create-reports/translytical-task-flow-overview)
 
 ## Video 2: Fabric App (folder `fabric-app`), in the order of the video
+
+Watch the full setup: **[How to do write-back with a Fabric App: full setup](https://youtu.be/gC2kTFMFHDY)** (27 minutes)
+
+[![Watch the video: write back with a Fabric App](https://img.youtube.com/vi/gC2kTFMFHDY/hqdefault.jpg)](https://youtu.be/gC2kTFMFHDY)
 
 Every file has the number of its step. The `.sql` files go into the database, and the `.ts` and `.tsx` files go into the project.
 
