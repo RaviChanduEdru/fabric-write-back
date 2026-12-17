@@ -1,0 +1,10 @@
+Read AGENTS.md first. This app lets store managers explain days that missed the target, and leaders accept or challenge the reason.
+
+Add one thing: a row of filter buttons above the list, so I can show all days or only the days with one status (Needs a reason, Explained, Challenged, Answered, Accepted). Show how many days each button has.
+
+Keep to these rules:
+- Change only packages/frontend/src/App.tsx.
+- Don't change the connections, their operations, the sign-in or the database.
+- Don't load any new data. Use the statuses that the page already works out.
+
+When you finish, run the type check and tell me in a few plain sentences what you changed.

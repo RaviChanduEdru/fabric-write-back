@@ -1,0 +1,43 @@
+Every command in the video, in order. Replace what is inside < >.
+All of them run in the folder cafe-app, except the first one.
+
+STEP 1: start the project
+npx @microsoft/create-rayfin@latest --project-name cafe-app --template blankapp
+cd cafe-app
+npm run pack:add -- connectors
+npm run pack:add -- analytics
+
+STEP 2 is in Fabric: run step-2-tables.sql in your SQL database
+
+STEP 3, part 1: connect the database
+The workspace ID is in your browser's address bar, right after /groups/
+npx rayfin connector search cafe_writeback --type fabric-sqldatabase --workspace-id <workspace ID>
+npx rayfin connector add --type fabric-sqldatabase --workspace-id <workspace ID> --item-id <database ID from the search> --name cafedb --auth delegated --operations "read,create"
+Then run the npm install line that it prints. Copy yours, because the version can be newer.
+
+STEP 3, part 2: the tables
+Replace everything in rayfin/connectors/cafedb/schema.ts with step-3-schema.ts, and save it before part 3
+
+STEP 3, part 3: connect the model
+npx rayfin connector search "Kaapivara Sales" --type fabric-semanticmodel --workspace-id <workspace ID>
+npx rayfin connector add --type fabric-semanticmodel --workspace-id <workspace ID> --item-id <model ID from the search> --name cafesales
+
+STEP 4: the first screen
+Replace everything in packages/frontend/src/App.tsx with step-4-list.tsx
+npx rayfin up --workspace "<workspace name>" --item-name "Explain a miss" --yes
+npx rayfin dev
+Open the address it prints. Leave it running, and use a second terminal for other commands.
+
+STEP 5: replace App.tsx with step-5-save.tsx
+With one account: keep using the address from rayfin dev
+With two accounts: run npx rayfin up --yes, then open the app's own address (it prints it) once with each account.
+rayfin dev always signs in with the account you use for Rayfin, so two accounts only work at the app's own address.
+
+STEP 6: replace App.tsx with step-6-answer.tsx
+With one account: use step-6-switch-role.sql to change roles
+With two accounts: run npx rayfin up --yes again, and reload both windows
+
+STEP 7 is in Fabric: run step-7-rules.sql, then try step-7-test.sql
+
+PUBLISH, and every time you change the app
+npx rayfin up --yes

@@ -6,7 +6,7 @@ The files used in my write-back videos. Both videos save to the same kind of tab
 |---|---|
 | `data` | the sample data, shared by both videos |
 | `power-bi` | [Video 1](https://youtu.be/qXi3QY_Im9I): write-back from a Power BI report, with a button |
-| `fabric-app` | Video 2: write-back with a Fabric App. The files will be added with that video. |
+| `fabric-app` | Video 2: write-back with a Fabric App, where a store manager saves a reason and a leader can ask back |
 
 ## Sample data (folder `data`)
 Video 1 starts with a report and a semantic model that already have these four tables:
@@ -56,3 +56,42 @@ Run file 07 last. It needs the capacity setting XMLA Endpoint on Read Write, and
 To keep the code easy to read, files 02, 03, 04 and 06 use the person's sign-in name. A sign-in name can change, so for real work match people on their account ID instead.
 
 Microsoft's page on this: [Understand translytical task flows](https://learn.microsoft.com/power-bi/create-reports/translytical-task-flow-overview)
+
+## Video 2: Fabric App (folder `fabric-app`), in the order of the video
+
+Every file has the number of its step. The `.sql` files go into the database, and the `.ts` and `.tsx` files go into the project.
+
+**Before you start:** you need the `reason`, `miss_reason` and `cafe_manager` tables from video 1. If you didn't build video 1, run `power-bi/01_tables.sql` and `power-bi/03_lock.sql` in a SQL database in Fabric first. You also need a semantic model with the `cafe` and `dim_date` tables and the measure **Attainment %**, [Node.js](https://nodejs.org) on your computer, and a workspace on Fabric capacity.
+
+The measures, if your model doesn't have them yet:
+
+```dax
+Net Sales = SUM ( daily_sales[NetSales] )
+Target = SUM ( daily_target[TargetNetSales] )
+Attainment % = DIVIDE ( [Net Sales], [Target] )
+```
+
+Relate `cafe` and `dim_date` to `daily_sales` and `daily_target`, on `CafeID` and `Date`.
+
+| Step | File | Where it goes |
+|---|---|---|
+| all | `commands.txt` | every command in the video, in order; replace what is inside `< >` |
+| 2 | `step-2-tables.sql` | New Query in your SQL database |
+| 3 | `step-3-schema.ts` | replaces everything in `rayfin/connectors/cafedb/schema.ts` |
+| 4 | `step-4-list.tsx` | replaces everything in `packages/frontend/src/App.tsx` |
+| 5 | `step-5-save.tsx` | replaces everything in `App.tsx` again |
+| 6 | `step-6-answer.tsx` | replaces everything in `App.tsx` again |
+| 6 | `step-6-switch-role.sql` | lets you play both roles with one account |
+| 7 | `step-7-rules.sql` | New Query in your SQL database: who can read and who can save |
+| 7 | `step-7-test.sql` | three tests, one at a time, as a store manager |
+| Publish | `permissions.sql` | one block for each person; replace `person@yourcompany.com` |
+| Extra | `ask-ai-filter-buttons.txt` | the prompt for the filter buttons |
+
+### Good to know
+
+- **The sales numbers need their own rule.** Step 7 protects the reasons and the decisions in the SQL database. The numbers come from the semantic model, so use the role from video 1, with the [new role filter](#the-role-filter-changed-on-17-december-2026).
+- **Each person needs access to three things:** the app, the semantic model and the tables. Don't make them a contributor in the workspace for this, because that opens the whole database.
+- **The report button from video 1** can stop working for other cafés after step 7, because the rule checks the account that connects to the database. Test it with a second person.
+- **Sign-in names can change.** The files use them to stay easy to read. For real work, match people on their account ID.
+
+Microsoft's pages on this: [Fabric Apps overview](https://learn.microsoft.com/fabric/apps/overview), [Connect Fabric apps to Fabric data](https://learn.microsoft.com/fabric/apps/connectors) and [Share an app](https://learn.microsoft.com/fabric/apps/share-app)
